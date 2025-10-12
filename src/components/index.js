@@ -12,3 +12,7 @@ export { default as AboutSection } from "./AboutSection";
 export { default as CosplaySection } from "./CosplaySection";
 export { default as MediaSection } from "./MediaSection";
 export { default as NewsletterSection } from "./NewsletterSection";
+
+// Shop page components
+export { default as ShopHero } from "./ShopHero";
+export { default as ProductsGrid } from "./ProductsGrid";

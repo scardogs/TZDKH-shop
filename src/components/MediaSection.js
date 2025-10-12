@@ -194,7 +194,7 @@ const MediaSection = () => {
                                   {/* Video Thumbnail */}
                                   <Box
                                     h="200px"
-                                    bg="linear-gradient(45deg, #fbbf24, #00ff88, #ff0080)"
+                                    bg="linear-gradient(45deg, #fbbf24)"
                                     display="flex"
                                     align="center"
                                     justify="center"

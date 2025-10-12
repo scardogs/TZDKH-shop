@@ -19,6 +19,7 @@ import {
 } from "@chakra-ui/react";
 import { motion } from "framer-motion";
 import { FaBars } from "react-icons/fa";
+import Link from "next/link";
 
 const MotionBox = chakra(motion.div);
 
@@ -32,52 +33,64 @@ const Header = () => {
       left="0"
       right="0"
       zIndex="1000"
-      bg="linear-gradient(90deg,rgba(15, 15, 15, 0.64) 0%, #fbbf24 100%)"
-      py={{ base: 4, md: 6 }}
+      bg="rgba(10, 10, 10, 0.95)"
+      backdropFilter="blur(10px)"
+      borderBottom="1px solid"
+      borderColor="rgba(251, 191, 36, 0.3)"
+      py={{ base: 2, md: 3 }}
       px={{ base: 4, md: 8 }}
+      boxShadow="0 4px 30px rgba(0, 0, 0, 0.5)"
     >
       <Container maxW="container.xl">
         <Flex justify="space-between" align="center">
-          {/* Left Side - Logo and Badge */}
-          <VStack align="start" spacing={{ base: 1, md: 3 }}>
-            <MotionBox
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
+          {/* Left Side - Logo */}
+          <Link href="/">
+            <Flex
+              align="center"
+              gap={3}
+              cursor="pointer"
+              _hover={{ opacity: 0.8 }}
+              transition="opacity 0.3s ease"
             >
+              <Box
+                w={{ base: "8px", md: "10px" }}
+                h={{ base: "8px", md: "10px" }}
+                bg="edgerunners.yellow"
+                borderRadius="full"
+                boxShadow="0 0 20px rgba(251, 191, 36, 0.8)"
+                animation="pulse 2s infinite"
+                sx={{
+                  "@keyframes pulse": {
+                    "0%, 100%": { opacity: 1 },
+                    "50%": { opacity: 0.5 },
+                  },
+                }}
+              />
               <Heading
-                size={{ base: "lg", md: "xl" }}
+                size={{ base: "md", md: "lg" }}
                 color="white"
                 fontWeight="black"
-                letterSpacing="wider"
-                textShadow="2px 2px 0px rgba(0,0,0,0.3)"
+                letterSpacing="widest"
+                textShadow="0 0 10px rgba(251, 191, 36, 0.3)"
               >
                 TZDKH
               </Heading>
-            </MotionBox>
-
-            <MotionBox
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              display={{ base: "none", sm: "block" }}
-            >
               <Badge
-                bg="edgerunners.yellow"
-                color="black"
-                px={{ base: 2, md: 4 }}
-                py={{ base: 1, md: 2 }}
-                borderRadius="full"
-                fontSize={{ base: "xs", md: "sm" }}
-                fontWeight="black"
-                border="3px solid"
-                borderColor="black"
-                boxShadow="3px 3px 0px rgba(0,0,0,0.4)"
+                bg="transparent"
+                color="edgerunners.yellow"
+                px={2}
+                py={1}
+                borderRadius="md"
+                fontSize="xs"
+                fontWeight="bold"
+                border="1px solid"
+                borderColor="edgerunners.yellow"
+                display={{ base: "none", md: "block" }}
               >
-                WEAR CONFIDENCE. LIVE BOLD.
+                SHOP
               </Badge>
-            </MotionBox>
-          </VStack>
+            </Flex>
+          </Link>
 
           {/* Mobile Menu Button */}
           <IconButton
@@ -95,151 +108,133 @@ const Header = () => {
           />
 
           {/* Desktop Navigation */}
-          <MotionBox
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            display={{ base: "none", lg: "block" }}
-          >
-            <Box
-              bg="rgba(0,0,0,0.8)"
-              border="2px solid"
-              borderColor="edgerunners.yellow"
-              borderRadius="md"
-              px={6}
-              py={3}
-              clipPath="polygon(5% 0%, 95% 0%, 100% 100%, 0% 100%)"
-            >
-              <HStack spacing={8}>
+          <HStack spacing={1} display={{ base: "none", lg: "flex" }}>
+            <HStack spacing={1}>
+              <Link href="/shop">
                 <Button
                   variant="ghost"
-                  color="white"
-                  fontWeight="bold"
-                  fontSize="md"
+                  color="gray.300"
+                  fontWeight="semibold"
+                  fontSize="sm"
+                  size="sm"
+                  px={4}
                   textTransform="uppercase"
-                  letterSpacing="wide"
+                  letterSpacing="wider"
+                  position="relative"
                   _hover={{
                     color: "edgerunners.yellow",
-                    transform: "translateY(-2px)",
+                    bg: "rgba(251, 191, 36, 0.1)",
                   }}
-                  position="relative"
-                  rightIcon={
-                    <Box
-                      w="0"
-                      h="0"
-                      borderLeft="4px solid transparent"
-                      borderRight="4px solid transparent"
-                      borderTop="6px solid white"
-                      ml={1}
-                    />
-                  }
-                  _groupHover={{
-                    "& > div:last-child": {
-                      borderTopColor: "edgerunners.yellow",
+                  _after={{
+                    content: '""',
+                    position: "absolute",
+                    bottom: 0,
+                    left: "50%",
+                    transform: "translateX(-50%)",
+                    width: 0,
+                    height: "2px",
+                    bg: "edgerunners.yellow",
+                    transition: "width 0.3s ease",
+                  }}
+                  sx={{
+                    "&:hover::after": {
+                      width: "80%",
                     },
                   }}
                 >
                   SHOP
                 </Button>
-                <Button
-                  variant="ghost"
-                  color="white"
-                  fontWeight="bold"
-                  fontSize="md"
-                  textTransform="uppercase"
-                  letterSpacing="wide"
-                  _hover={{
-                    color: "edgerunners.yellow",
-                    transform: "translateY(-2px)",
-                  }}
-                  rightIcon={
-                    <Box
-                      w="0"
-                      h="0"
-                      borderLeft="4px solid transparent"
-                      borderRight="4px solid transparent"
-                      borderTop="6px solid white"
-                      ml={1}
-                    />
-                  }
-                >
-                  COLLECTIONS
-                </Button>
-                <Button
-                  variant="ghost"
-                  color="white"
-                  fontWeight="bold"
-                  fontSize="md"
-                  textTransform="uppercase"
-                  letterSpacing="wide"
-                  _hover={{
-                    color: "edgerunners.yellow",
-                    transform: "translateY(-2px)",
-                  }}
-                  rightIcon={
-                    <Box
-                      w="0"
-                      h="0"
-                      borderLeft="4px solid transparent"
-                      borderRight="4px solid transparent"
-                      borderTop="6px solid white"
-                      ml={1}
-                    />
-                  }
-                >
-                  COMMUNITY
-                </Button>
-                <Button
-                  variant="ghost"
-                  color="white"
-                  fontWeight="bold"
-                  fontSize="md"
-                  textTransform="uppercase"
-                  letterSpacing="wide"
-                  _hover={{
-                    color: "edgerunners.yellow",
-                    transform: "translateY(-2px)",
-                  }}
-                  rightIcon={
-                    <Box
-                      w="0"
-                      h="0"
-                      borderLeft="4px solid transparent"
-                      borderRight="4px solid transparent"
-                      borderTop="6px solid white"
-                      ml={1}
-                    />
-                  }
-                >
-                  MORE
-                </Button>
-                <Button
-                  variant="ghost"
-                  color="white"
-                  fontWeight="bold"
-                  fontSize="md"
-                  textTransform="uppercase"
-                  letterSpacing="wide"
-                  _hover={{
-                    color: "edgerunners.yellow",
-                    transform: "translateY(-2px)",
-                  }}
-                  rightIcon={
-                    <Box
-                      w="0"
-                      h="0"
-                      borderLeft="4px solid transparent"
-                      borderRight="4px solid transparent"
-                      borderTop="6px solid white"
-                      ml={1}
-                    />
-                  }
-                >
-                  EN
-                </Button>
-              </HStack>
-            </Box>
-          </MotionBox>
+              </Link>
+              <Button
+                variant="ghost"
+                color="gray.300"
+                fontWeight="semibold"
+                fontSize="sm"
+                size="sm"
+                px={4}
+                textTransform="uppercase"
+                letterSpacing="wider"
+                position="relative"
+                _hover={{
+                  color: "edgerunners.yellow",
+                  bg: "rgba(251, 191, 36, 0.1)",
+                }}
+                _after={{
+                  content: '""',
+                  position: "absolute",
+                  bottom: 0,
+                  left: "50%",
+                  transform: "translateX(-50%)",
+                  width: 0,
+                  height: "2px",
+                  bg: "edgerunners.yellow",
+                  transition: "width 0.3s ease",
+                }}
+                sx={{
+                  "&:hover::after": {
+                    width: "80%",
+                  },
+                }}
+              >
+                COLLECTIONS
+              </Button>
+              <Button
+                variant="ghost"
+                color="gray.300"
+                fontWeight="semibold"
+                fontSize="sm"
+                size="sm"
+                px={4}
+                textTransform="uppercase"
+                letterSpacing="wider"
+                position="relative"
+                _hover={{
+                  color: "edgerunners.yellow",
+                  bg: "rgba(251, 191, 36, 0.1)",
+                }}
+                _after={{
+                  content: '""',
+                  position: "absolute",
+                  bottom: 0,
+                  left: "50%",
+                  transform: "translateX(-50%)",
+                  width: 0,
+                  height: "2px",
+                  bg: "edgerunners.yellow",
+                  transition: "width 0.3s ease",
+                }}
+                sx={{
+                  "&:hover::after": {
+                    width: "80%",
+                  },
+                }}
+              >
+                ABOUT
+              </Button>
+            </HStack>
+
+            {/* CTA Button */}
+            <Button
+              bg="edgerunners.yellow"
+              color="black"
+              size="sm"
+              px={6}
+              fontWeight="bold"
+              fontSize="xs"
+              textTransform="uppercase"
+              letterSpacing="wider"
+              borderRadius="full"
+              ml={4}
+              _hover={{
+                bg: "yellow.400",
+                boxShadow: "0 0 20px rgba(251, 191, 36, 0.6)",
+                transform: "scale(1.05)",
+              }}
+              transition="all 0.3s ease"
+            >
+              CART (0)
+            </Button>
+          </HStack>
         </Flex>
       </Container>
 
@@ -253,43 +248,54 @@ const Header = () => {
             borderColor="edgerunners.yellow"
             color="white"
           >
-            <VStack align="start" spacing={2}>
-              <Heading size="xl" color="white">
-                TZDKH
-              </Heading>
-              <Badge
-                bg="edgerunners.yellow"
-                color="black"
-                px={3}
-                py={1}
-                borderRadius="full"
-                fontSize="xs"
-                fontWeight="black"
+            <Link href="/">
+              <VStack
+                align="start"
+                spacing={2}
+                cursor="pointer"
+                _hover={{ opacity: 0.8 }}
+                transition="opacity 0.3s ease"
               >
-                WEAR CONFIDENCE. LIVE BOLD.
-              </Badge>
-            </VStack>
+                <Heading size="xl" color="white">
+                  TZDKH
+                </Heading>
+                <Badge
+                  bg="edgerunners.yellow"
+                  color="black"
+                  px={3}
+                  py={1}
+                  borderRadius="full"
+                  fontSize="xs"
+                  fontWeight="black"
+                >
+                  WEAR CONFIDENCE. LIVE BOLD.
+                </Badge>
+              </VStack>
+            </Link>
           </DrawerHeader>
 
           <DrawerBody pt={8}>
             <VStack spacing={6} align="stretch">
-              <Button
-                variant="ghost"
-                color="white"
-                fontWeight="bold"
-                fontSize="xl"
-                textTransform="uppercase"
-                letterSpacing="wide"
-                justifyContent="flex-start"
-                py={6}
-                _hover={{
-                  color: "edgerunners.yellow",
-                  bg: "rgba(251, 191, 36, 0.1)",
-                }}
-                onClick={onClose}
-              >
-                SHOP
-              </Button>
+              <Link href="/shop">
+                <Button
+                  variant="ghost"
+                  color="white"
+                  fontWeight="bold"
+                  fontSize="xl"
+                  textTransform="uppercase"
+                  letterSpacing="wide"
+                  justifyContent="flex-start"
+                  py={6}
+                  w="full"
+                  _hover={{
+                    color: "edgerunners.yellow",
+                    bg: "rgba(251, 191, 36, 0.1)",
+                  }}
+                  onClick={onClose}
+                >
+                  SHOP
+                </Button>
+              </Link>
               <Button
                 variant="ghost"
                 color="white"

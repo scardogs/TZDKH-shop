@@ -52,7 +52,7 @@ const CosplaySection = () => {
                   maxW="lg"
                   lineHeight="tall"
                 >
-                  TZDKH — Built Different. We don't follow trends. We make
+                  TZDKH — Built Different. We don&apos;t follow trends. We make
                   statements. From the streets to your story — every fit is made
                   to turn heads. Rep the movement. Live the vibe. TZDKH.
                 </Text>
